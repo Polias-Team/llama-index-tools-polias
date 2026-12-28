@@ -45,21 +45,20 @@ print(await agent.run("Which court decisions deal with rent reduction because of
 
 - `search(query, areas=None, count=10, offset=0, town=None)`: results with title, URL and a short snippet. The areas
   are `web`, `news` (last 30 days), `legal` (court decisions and legislation) and `official` (websites of public
-  authorities in Germany, Austria, Switzerland, the Netherlands, Sweden, Denmark, Norway, Finland, Estonia and Latvia, and of the EU). `town` focuses local results, e.g. `"Köln"`. With `web`
-  and other areas, the results are shared: each other area gets `count` divided by the number of areas (rounded down),
-  web gets the rest. `areas=["web", "legal"], count=5` gives 3 web and 2 legal results.
+  authorities, [available countries](https://api.polias.eu/search)). `town` focuses local results, e.g. `"Köln"`.
+  With `web` and other areas, the results are shared: each other area gets `count` divided by the number of areas
+  (rounded down), web gets the rest. `areas=["web", "legal"], count=5` gives 3 web and 2 legal results.
 - `ai_search(query, areas=None, count=5)`: results for AI answers. Each result carries licence details and, where the
   licence allows, a longer excerpt. For `legal` results, the full text is included where the licence allows it.
 - `legal_search(query, country=None, court=None, count=10)`: court decisions and legislation from the EU and European
-  countries, with court, case number, date, ECLI and source. Please show the source notice (`notice`) with the result.
+  countries, with court, case number, date, ECLI and source. `country` also takes `it` and `lu` here. Please show the source notice (`notice`) with the result.
 
 Options for the whole tool:
-- `country`: the country whose index is searched. `"de"`, `"at"` and `"ch"` share one index and prefer results from
-  the given country; without `country`, Polias searches this index. Available countries:
-  - web: `de`, `at`, `ch`, `li`, `nl`, `se`, `dk`, `no`, `fi`, `ee`, `lv`, and `us` for searches in English
-  - news: `de`, `at`, `ch`, `li`, `nl`, `be`, `se`, `dk`, `no`, `fi`, `it`, `pl`, `us`
-  - official sources: `de`, `at`, `ch`, `li`, `nl`, `se`, `dk`, `no`, `fi`, `ee`, `lv`
-  - AI search: `de`, `at`, `ch`, `li`, `se`, `us`
+- `country`: the country to search in. With `"de"`, `"at"` or `"ch"`, pages from the given country are preferred;
+  without `country`, Polias searches Germany, Austria and Switzerland. Available countries:
+  - web and AI search: `de`, `at`, `ch`, `li`, `nl`, `se`, `dk`, `no`, `fi`, `ee`, `lv`, and `ie` for searches in English
+  - news and official sources: see the [documentation](https://api.polias.eu/search)
+  - law: `de`, `at`, `ch`, `eu`, `es`, `fr`, `ie`, `nl`
 
   The code is passed on as it is, so countries added later work without an update. If a country is not available for an
   area, the error message lists the available ones.

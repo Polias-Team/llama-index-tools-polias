@@ -35,10 +35,9 @@ class PoliasToolSpec(BaseToolSpec):
             api_key: Polias API key (starts with "pol_"). Falls back to the
                 environment variable POLIAS_API_KEY.
             lang: Older option that still works ("de" or "en"). If both are given,
-                lang wins over country.
-            country: Search the index of a country: "de", "at", "ch" (one shared
-                index, results from the given country are preferred), "nl",
-                "se", "dk", "no", "fi", "ee", "lv" or "us".
+                country is used.
+            country: Search in a country: "de", "at", "ch" (pages from the given
+                country are preferred), "nl", "se", "dk", "no", "fi", "ee", "lv" or "ie".
             base_url: API base URL.
             timeout: Request timeout in seconds.
 
@@ -215,7 +214,7 @@ class PoliasToolSpec(BaseToolSpec):
             query: The search query, e.g. a topic, case number, ECLI or citation
                 such as "§ 536 BGB".
             country: Optional country codes, comma-separated: "de", "at", "ch",
-                "eu", "fr", "nl", "es".
+                "eu", "es", "fr", "ie", "it", "lu", "nl".
             court: Optional court, e.g. "BGH", "CJEU" or an ECLI court code.
             count: Number of results, 1 to 10.
 
@@ -276,17 +275,13 @@ def _country_params(country: Optional[str]) -> Dict[str, str]:
     """
     Turn a country code into API parameters.
 
-    `country` selects the index of that country. Germany, Austria and
-    Switzerland share one index; there, `land` additionally prefers results
-    from the given country.
+    `country` is the country to search in. For Germany, Austria and
+    Switzerland, pages from it are preferred.
     """
     codes = [c.strip().upper() for c in (country or "").split(",") if c.strip()]
     if not codes:
         return {}
-    params = {"country": ",".join(codes)}
-    if all(c in ("DE", "AT", "CH") for c in codes):
-        params["land"] = ",".join(codes).lower()
-    return params
+    return {"country": ",".join(codes)}
 
 
 def _clean(metadata: Dict[str, Any]) -> Dict[str, Any]:

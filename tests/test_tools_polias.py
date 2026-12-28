@@ -47,7 +47,7 @@ def test_search_web(mock_get):
     assert docs[0].metadata == {"title": "T", "url": "https://a.example", "area": "web"}
     args, kwargs = mock_get.call_args
     assert args[0] == "https://api.polias.eu/v1/search"
-    assert kwargs["params"] == {"q": "wetter", "count": 3, "offset": 0, "country": "AT", "land": "at"}
+    assert kwargs["params"] == {"q": "wetter", "count": 3, "offset": 0, "country": "AT"}
     assert kwargs["headers"]["Authorization"] == "Bearer pol_test"
 
 
@@ -145,8 +145,9 @@ def test_search_web_and_legal_returns_both(mock_get):
         ("", {}),
         ("nl", {"country": "NL"}),
         ("LV", {"country": "LV"}),
-        ("at", {"country": "AT", "land": "at"}),
-        ("de, at", {"country": "DE,AT", "land": "de,at"}),
+        ("at", {"country": "AT"}),
+        ("ie", {"country": "IE"}),
+        ("de, at", {"country": "DE,AT"}),
     ],
 )
 @patch("llama_index.tools.polias.base.requests.get")
