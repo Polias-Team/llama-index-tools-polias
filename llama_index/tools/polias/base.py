@@ -37,7 +37,7 @@ class PoliasToolSpec(BaseToolSpec):
             lang: Older option that still works ("de" or "en"). If both are given,
                 lang wins over country.
             country: Search the index of a country: "de", "at", "ch" (one shared
-                index, results from the given country are preferred), "nl", "be",
+                index, results from the given country are preferred), "nl",
                 "se", "dk", "no", "fi", "ee", "lv" or "us".
             base_url: API base URL.
             timeout: Request timeout in seconds.

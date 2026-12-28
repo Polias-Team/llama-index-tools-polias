@@ -56,8 +56,7 @@ print(await agent.run("Which court decisions deal with rent reduction because of
 Options for the whole tool:
 - `country`: the country whose index is searched. `"de"`, `"at"` and `"ch"` share one index and prefer results from
   the given country; without `country`, Polias searches this index. Available countries:
-  - web: `de`, `at`, `ch`, `li`, `nl`, `be`, `se`, `dk`, `no`, `fi`, `ee`, `lv`, and `us` for searches in English.
-    `be` uses the Dutch index.
+  - web: `de`, `at`, `ch`, `li`, `nl`, `se`, `dk`, `no`, `fi`, `ee`, `lv`, and `us` for searches in English
   - news: `de`, `at`, `ch`, `li`, `nl`, `be`, `se`, `dk`, `no`, `fi`, `it`, `pl`, `us`
   - official sources: `de`, `at`, `ch`, `li`, `nl`, `se`, `dk`, `no`, `fi`, `ee`, `lv`
   - AI search: `de`, `at`, `ch`, `li`, `se`, `us`
