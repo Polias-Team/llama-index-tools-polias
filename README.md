@@ -45,7 +45,7 @@ print(await agent.run("Which court decisions deal with rent reduction because of
 
 - `search(query, areas=None, count=10, offset=0, town=None)`: results with title, URL and a short snippet. The areas
   are `web`, `news` (last 30 days), `legal` (court decisions and legislation) and `official` (websites of public
-  authorities in Germany, Austria, Switzerland and the EU). `town` focuses local results, e.g. `"Köln"`. With `web`
+  authorities in Germany, Austria, Switzerland, the Netherlands, Sweden, Denmark, Norway, Finland, Estonia and Latvia, and of the EU). `town` focuses local results, e.g. `"Köln"`. With `web`
   and other areas, the results are shared: each other area gets `count` divided by the number of areas (rounded down),
   web gets the rest. `areas=["web", "legal"], count=5` gives 3 web and 2 legal results.
 - `ai_search(query, areas=None, count=5)`: results for AI answers. Each result carries licence details and, where the
@@ -53,7 +53,16 @@ print(await agent.run("Which court decisions deal with rent reduction because of
 - `legal_search(query, country=None, court=None, count=10)`: court decisions and legislation from the EU and European
   countries, with court, case number, date, ECLI and source. Please show the source notice (`notice`) with the result.
 
-Options for the whole tool: `lang="de"` (default) or `"en"` (a focus on technical topics such as developer
-documentation, software and IT), and `country="de"`, `"at"` or `"ch"` to prefer results from a country.
+Options for the whole tool:
+- `country`: the country whose index is searched. `"de"`, `"at"` and `"ch"` share one index and prefer results from
+  the given country; without `country`, Polias searches this index. Available countries:
+  - web: `de`, `at`, `ch`, `li`, `nl`, `be`, `se`, `dk`, `no`, `fi`, `ee`, `lv`, and `us` for searches in English.
+    `be` uses the Dutch index.
+  - news: `de`, `at`, `ch`, `li`, `nl`, `be`, `se`, `dk`, `no`, `fi`, `it`, `pl`, `us`
+  - official sources: `de`, `at`, `ch`, `li`, `nl`, `se`, `dk`, `no`, `fi`, `ee`, `lv`
+  - AI search: `de`, `at`, `ch`, `li`, `se`, `us`
+
+  The code is passed on as it is, so countries added later work without an update. If a country is not available for an
+  area, the error message lists the available ones.
 
 Documentation: [api.polias.eu](https://api.polias.eu/) · Questions: hallo@polias.eu

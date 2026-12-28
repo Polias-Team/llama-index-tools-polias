@@ -47,7 +47,7 @@ def test_search_web(mock_get):
     assert docs[0].metadata == {"title": "T", "url": "https://a.example", "area": "web"}
     args, kwargs = mock_get.call_args
     assert args[0] == "https://api.polias.eu/v1/search"
-    assert kwargs["params"] == {"q": "wetter", "count": 3, "offset": 0, "lang": "de", "land": "at"}
+    assert kwargs["params"] == {"q": "wetter", "count": 3, "offset": 0, "country": "AT", "land": "at"}
     assert kwargs["headers"]["Authorization"] == "Bearer pol_test"
 
 
@@ -136,3 +136,32 @@ def test_search_web_and_legal_returns_both(mock_get):
     assert params["result_filter"] == "web,recht"
     assert params["recht_count"] == 2
     assert [d.metadata["area"] for d in docs] == ["web"] * 3 + ["legal"] * 2
+
+
+@pytest.mark.parametrize(
+    ("country", "expected"),
+    [
+        (None, {}),
+        ("", {}),
+        ("nl", {"country": "NL"}),
+        ("LV", {"country": "LV"}),
+        ("at", {"country": "AT", "land": "at"}),
+        ("de, at", {"country": "DE,AT", "land": "de,at"}),
+    ],
+)
+@patch("llama_index.tools.polias.base.requests.get")
+def test_country_selects_index(mock_get, country, expected):
+    mock_get.return_value = _response({"results": []})
+    polias = PoliasToolSpec(api_key="pol_test", country=country)
+    for call in (polias.search, polias.ai_search):
+        call("q")
+        params = mock_get.call_args.kwargs["params"]
+        assert {k: v for k, v in params.items() if k in ("country", "land", "lang")} == expected
+
+
+@patch("llama_index.tools.polias.base.requests.get")
+def test_lang_still_works(mock_get):
+    mock_get.return_value = _response({"results": []})
+    PoliasToolSpec(api_key="pol_test", lang="en").search("q")
+    params = mock_get.call_args.kwargs["params"]
+    assert params["lang"] == "en"

@@ -23,7 +23,7 @@ class PoliasToolSpec(BaseToolSpec):
     def __init__(
         self,
         api_key: Optional[str] = None,
-        lang: str = "de",
+        lang: Optional[str] = None,
         country: Optional[str] = None,
         base_url: str = DEFAULT_BASE_URL,
         timeout: float = 20.0,
@@ -34,8 +34,11 @@ class PoliasToolSpec(BaseToolSpec):
         Args:
             api_key: Polias API key (starts with "pol_"). Falls back to the
                 environment variable POLIAS_API_KEY.
-            lang: Index language, "de" (default) or "en" (focus on technical topics).
-            country: Prefer results from a country, e.g. "de", "at" or "ch".
+            lang: Older option that still works ("de" or "en"). If both are given,
+                lang wins over country.
+            country: Search the index of a country: "de", "at", "ch" (one shared
+                index, results from the given country are preferred), "nl", "be",
+                "se", "dk", "no", "fi", "ee", "lv" or "us".
             base_url: API base URL.
             timeout: Request timeout in seconds.
 
@@ -110,8 +113,8 @@ class PoliasToolSpec(BaseToolSpec):
                 "count": count,
                 "offset": offset,
                 "lang": self.lang,
-                "land": self.country,
                 "ort": town,
+                **_country_params(self.country),
                 **_area_counts(areas, count),
             },
         )
@@ -169,7 +172,7 @@ class PoliasToolSpec(BaseToolSpec):
                 "scope": ",".join(areas or []),
                 "count": count,
                 "lang": self.lang,
-                "land": self.country,
+                **_country_params(self.country),
             },
         )
         documents: List[Document] = []
@@ -267,6 +270,23 @@ def _area_counts(areas: List[str], count: int) -> Dict[str, int]:
     if share < 1:
         return {}
     return {_COUNT_PARAM[a]: share for a in others}
+
+
+def _country_params(country: Optional[str]) -> Dict[str, str]:
+    """
+    Turn a country code into API parameters.
+
+    `country` selects the index of that country. Germany, Austria and
+    Switzerland share one index; there, `land` additionally prefers results
+    from the given country.
+    """
+    codes = [c.strip().upper() for c in (country or "").split(",") if c.strip()]
+    if not codes:
+        return {}
+    params = {"country": ",".join(codes)}
+    if all(c in ("DE", "AT", "CH") for c in codes):
+        params["land"] = ",".join(codes).lower()
+    return params
 
 
 def _clean(metadata: Dict[str, Any]) -> Dict[str, Any]:
