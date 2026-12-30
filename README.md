@@ -49,7 +49,8 @@ print(await agent.run("Which court decisions deal with rent reduction because of
   With `web` and other areas, the results are shared: each other area gets `count` divided by the number of areas
   (rounded down), web gets the rest. `areas=["web", "legal"], count=5` gives 3 web and 2 legal results.
 - `ai_search(query, areas=None, count=5)`: results for AI answers. Each result carries licence details and, where the
-  licence allows, a longer excerpt. For `legal` results, the full text is included where the licence allows it.
+  licence allows, a longer excerpt. For `legal` results, the full text is included where the licence allows it. Where the
+  licence asks for it, `metadata["attribution"]` names author, licence and changes as JSON text. Please show it with the text.
 - `legal_search(query, country=None, court=None, count=10)`: court decisions and legislation from the EU and European
   countries, with court, case number, date, ECLI and source. `country` also takes `it` and `lu` here. Please show the source notice (`notice`) with the result.
 

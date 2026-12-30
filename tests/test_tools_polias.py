@@ -1,3 +1,4 @@
+import json
 from unittest.mock import Mock, patch
 
 import pytest
@@ -168,3 +169,13 @@ def test_lang_still_works(mock_get):
     PoliasToolSpec(api_key="pol_test", lang="en").search("q")
     params = mock_get.call_args.kwargs["params"]
     assert params["lang"] == "en"
+
+
+@patch("llama_index.tools.polias.base.requests.get")
+def test_attribution(mock_get):
+    attribution = {"title": "W", "license": "CC BY-SA 4.0", "author": "Änne", "answers": [{"author": "B"}]}
+    web = [{"title": "W", "url": "https://w", "excerpt": "e", "attribution": attribution}, {"title": "X", "url": "https://x"}]
+    mock_get.return_value = _response({"web": web})
+    docs = PoliasToolSpec(api_key="pol_test").ai_search("q")
+    assert json.loads(docs[0].metadata["attribution"]) == attribution and "Änne" in docs[0].metadata["attribution"]
+    assert "attribution" not in docs[1].metadata

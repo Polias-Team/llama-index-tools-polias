@@ -1,5 +1,6 @@
 """Polias tool spec."""
 
+import json
 import os
 from typing import Any, Dict, List, Optional
 
@@ -162,7 +163,9 @@ class PoliasToolSpec(BaseToolSpec):
 
         Returns:
             A list of documents with the excerpt (or full text) as text and
-            title, url, area, licence and source notice as metadata.
+            title, url, area, licence and source notice as metadata. Where the
+            licence asks for it, "attribution" (JSON text) names author, licence
+            and changes. Please show it with the text.
 
         """
         data = self._get(
@@ -179,6 +182,7 @@ class PoliasToolSpec(BaseToolSpec):
         for area in ("web", "news", "official", "legal"):
             for r in data.get(area) or []:
                 text = r.get("volltext") or r.get("excerpt") or r.get("snippet") or ""
+                attribution = r.get("attribution")
                 documents.append(
                     Document(
                         text=text,
@@ -189,6 +193,8 @@ class PoliasToolSpec(BaseToolSpec):
                                 "area": area,
                                 "as_of": r.get("as_of") or r.get("date"),
                                 "license": r.get("license") or r.get("lizenz"),
+                                # JSON text, because many vector stores only take flat metadata
+                                "attribution": json.dumps(attribution, ensure_ascii=False) if attribution else None,
                                 "ai_training": r.get("ai_training"),
                                 "notice": r.get("notice") or r.get("hinweis"),
                                 "court": r.get("court"),
