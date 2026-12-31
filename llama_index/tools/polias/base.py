@@ -39,7 +39,7 @@ class PoliasToolSpec(BaseToolSpec):
                 country is used.
             country: Search in a country: "de", "at", "ch" (pages from the given
                 country are preferred), "nl", "se", "dk", "no", "fi", "ee", "lv",
-                "lt", "bg" or "ie".
+                "lt", "bg", "pl" or "ie".
             base_url: API base URL.
             timeout: Request timeout in seconds.
 

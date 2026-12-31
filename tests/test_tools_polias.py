@@ -148,6 +148,7 @@ def test_search_web_and_legal_returns_both(mock_get):
         ("LV", {"country": "LV"}),
         ("LT", {"country": "LT"}),
         ("bg", {"country": "BG"}),
+        ("PL", {"country": "PL"}),
         ("at", {"country": "AT"}),
         ("ie", {"country": "IE"}),
         ("de, at", {"country": "DE,AT"}),
